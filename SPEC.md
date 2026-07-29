@@ -2,12 +2,12 @@
 
 Version 0.2.0 (draft)
 
-This document defines the Keystone authoring format. The key words `MUST`,
+This document defines the Keystone format. The key words `MUST`,
 `MUST NOT`, `REQUIRED`, `SHOULD`, `SHOULD NOT`, and `MAY` are normative.
 
-Keystone defines the intended shape of a product in plain Markdown. A project
-can define an entire product or only the features that need a durable contract.
-Anything not documented remains outside Keystone by design.
+Keystone defines a product in plain Markdown. A project can define the whole
+product or only the features that need a durable contract. Anything not
+documented stays outside Keystone by design.
 
 Documents in `feature-spec/` have two states:
 
@@ -16,15 +16,15 @@ Documents in `feature-spec/` have two states:
 - a `TODO.*.md` file defines intended behavior that has not been implemented
   and is not yet an active Keystone specification.
 
-Both states keep current and intended product behavior in one discoverable
-directory. Keystone does not assign, prioritize, or authorize work. A user or
-repository decides what an agent may implement.
+Both states keep current and intended behavior in one discoverable directory.
+Keystone does not assign, prioritize, or authorize work. A user or repository
+decides what an agent may implement.
 
 ## 1. Feature context
 
-A project SHOULD use root `KEYSTONE.md` to describe enough feature context for a
-person or agent to understand what is being built before choosing a feature
-namespace. The context SHOULD identify:
+A project SHOULD use root `KEYSTONE.md` to give a person or agent enough context
+to understand the product before choosing a feature namespace. The context
+SHOULD identify:
 
 - the project's purpose and intended users, when relevant;
 - distinct surfaces, executables, services, or runtimes;
@@ -40,14 +40,13 @@ namespace. The context SHOULD identify:
   and applying feature documents.
 
 The files MAY summarize the same facts, but they MUST NOT contradict one
-another. `KEYSTONE.md` SHOULD contain enough context to choose a namespace
-without requiring an agent to reverse-engineer system boundaries from source
-files. It MAY link to another document for deeper operational or architectural
-detail.
+another. `KEYSTONE.md` SHOULD let an agent choose a namespace without
+reverse-engineering system boundaries from source files. It MAY link to deeper
+operational or architectural detail.
 
 Project-specific context in `KEYSTONE.md` is descriptive. Defined product
-behavior MUST be expressed as normative requirements in an applicable active or
-TODO document under `feature-spec/`, not only as prose in `KEYSTONE.md`.
+behavior MUST appear as normative requirements in an applicable active or TODO
+document under `feature-spec/`, not only in `KEYSTONE.md` prose.
 
 For example, a fictional dog-walking app called Leash could describe three
 namespace boundaries before defining individual features:
@@ -119,7 +118,7 @@ The effective active specification for `Leash.Walkers.Availability` is:
 3. `Leash.Walkers.Availability.md`.
 
 TODO documents never add requirements to an active specification. Intermediate
-active parents MAY be absent. Every active parent that exists still applies.
+active parents MAY be absent. Every existing active parent still applies.
 
 An active child:
 
@@ -144,14 +143,13 @@ with independent boundaries MAY use several top-level namespaces, such as
 
 ## 5. TODO documents
 
-A TODO document defines intended product behavior that is not implemented. Its
+A TODO document defines intended behavior that is not implemented. Its
 requirements do not describe the current product, do not apply to active
 descendants, and do not make missing behavior a defect.
 
 TODO documents are not backlog items. They MUST NOT require priority, schedule,
-assignment, estimates, or an implementation plan. Their purpose is to define
-the intended behavior clearly enough to guide implementation when that work is
-chosen.
+assignment, estimates, or an implementation plan. They define intended behavior
+clearly enough to guide implementation when that work is chosen.
 
 Keystone does not decide when or whether a TODO document is implemented. A user,
 agent prompt, or repository policy controls that work.
@@ -164,11 +162,11 @@ Before implementing a TODO document, a person or agent SHOULD read:
 4. the target TODO document; and
 5. its related documents.
 
-The implementation MUST reconcile conflicts between current active behavior and
-the intended TODO behavior explicitly. Once the behavior is implemented and
+Implementation MUST explicitly reconcile conflicts between current active
+behavior and intended TODO behavior. Once the behavior is implemented and
 verified, the TODO document MUST be reconciled with any matching active
-specification and renamed without `TODO.`. Only then does it become an active
-Keystone specification and participate in active inheritance.
+specification and renamed without `TODO.`. Only then does it become active and
+participate in active inheritance.
 
 Active specifications MUST NOT depend on TODO documents through related
 references or exception sources. TODO documents MAY reference active or TODO
@@ -246,9 +244,9 @@ descendant, or unrelated document.
 
 ## 9. Related specifications
 
-Related specifications identify non-parent feature contracts that a maintainer
-or agent should inspect before changing behavior. Each reference MUST resolve
-to an existing active specification or TODO document.
+Related specifications identify non-parent contracts to inspect before changing
+behavior. Each reference MUST resolve to an existing active specification or
+TODO document.
 
 An active specification MUST NOT reference a TODO document. A TODO document MAY
 reference either state. Related references do not create inheritance.
@@ -282,8 +280,8 @@ matching TODO documents and their active and TODO context as described in
 section 5.
 
 Keystone defines product intent and implementation state. It does not grant or
-withhold permission to implement anything. Agents follow the user's request and
-the repository's operating instructions.
+withhold permission to implement work. Agents follow the user's request and the
+repository's operating instructions.
 
 When work adds behavior that is not documented, an agent SHOULD ask whether the
 behavior belongs in Keystone. With confirmation, it SHOULD create the smallest

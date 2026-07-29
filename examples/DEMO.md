@@ -1,8 +1,7 @@
 # Keystone engineering demo
 
-This walkthrough uses the fictional Leash product to show how Keystone behaves
-in a realistic repository. It takes about ten minutes and requires only
-Python 3.
+This walkthrough uses fictional Leash to show Keystone in a realistic
+repository. It takes about ten minutes and requires only Python 3.
 
 ## What the example demonstrates
 
@@ -17,7 +16,7 @@ Python 3.
 - `TODO.Leash.Walkers.Scheduling.md` defines separate recurring scheduling
   behavior without changing the current contract.
 - The validator checks deterministic format and reference rules. The explainer
-  shows which documents and requirements a person or agent must review.
+  shows which documents and requirements to review.
 
 ## 1. Validate the collection
 
@@ -27,10 +26,9 @@ From the repository root:
 python3 scripts/validate_feature_spec.py examples/feature-spec
 ```
 
-The result reports seven active specifications and one TODO document. This
-checks filenames, headings, removed sections, related references, and exception
-sources. It does not prove that the requirements are good or that code conforms
-to them.
+The result reports seven active specifications and one TODO document. It checks
+filenames, headings, removed sections, related references, and exception
+sources. It does not prove that requirements are good or that code conforms.
 
 ## 2. Resolve an active feature
 
@@ -41,8 +39,8 @@ python3 scripts/explain_feature_spec.py \
 ```
 
 The report reads `Leash`, `Leash.Walkers`, and
-`Leash.Walkers.Availability` in order. It then lists `Leash.Walks` as related
-context and groups the inherited and local requirements by source document.
+`Leash.Walkers.Availability` in order. It lists `Leash.Walks` as related context
+and groups inherited and local requirements by source document.
 
 Open
 [`feature-spec/Leash.Walkers.Availability.md`](feature-spec/Leash.Walkers.Availability.md)

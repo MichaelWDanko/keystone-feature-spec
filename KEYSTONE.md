@@ -1,8 +1,8 @@
 # Keystone agent guidance
 
-This project uses Keystone to define intended product behavior beside the code.
-The Markdown files in `feature-spec/` are the durable source of truth for the
-parts of the product the project chooses to define.
+This project uses Keystone to define product behavior beside the code. The
+Markdown files in `feature-spec/` are the durable source of truth for the parts
+of the product this project chooses to define.
 
 Unprefixed files are active Keystone specifications. They describe implemented,
 supported behavior. Implementation and tests MUST follow their applicable
@@ -20,21 +20,21 @@ whole product or selected features. This repository contains the framework
 contract, reusable agent guidance, a validator, examples, and the static
 documentation site.
 
-The repository has three distinct surfaces:
+This repository has three surfaces:
 
-- `KEYSTONE.md` gives agents durable product context and navigation guidance;
-- `feature-spec/` collections define current and intended behavior through
+- `KEYSTONE.md` gives agents product context and navigation guidance;
+- `feature-spec/` defines current and intended behavior through
   flat, dot-namespaced Markdown files; and
 - the validator and rendered documentation explain and check the framework
   without becoming another source of product requirements.
 
-Use `README.md` for the human-facing project overview and setup instructions.
-Use `AGENTS.md` for repository-wide working rules. Keep enough context here for
-an agent to choose the right feature namespace without inferring the product
-shape from source files.
+Use `README.md` for the project overview and setup instructions. Use `AGENTS.md`
+for repository-wide working rules. Keep enough context here for an agent to
+choose the right feature namespace without inferring product boundaries from
+source files.
 
-Product context in this file is descriptive. Normative product behavior belongs
-in active or TODO documents under `feature-spec/`.
+Product context here is descriptive. Normative product behavior belongs in
+active or TODO documents under `feature-spec/`.
 
 ## Before changing implemented behavior
 

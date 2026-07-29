@@ -1,8 +1,8 @@
 # Contributing
 
-Keystone is being developed as a portable product-definition framework.
-Contributions should improve the format without making maintainers author the
-same feature intent in multiple representations.
+Keystone is a portable product-definition framework. Contributions should
+improve the format without requiring maintainers to author the same feature
+intent in multiple representations.
 
 ## Principles
 
@@ -11,7 +11,7 @@ same feature intent in multiple representations.
 - Parent inheritance is structural and deterministic.
 - Active requirements describe implemented, supported behavior.
 - `TODO.*.md` documents define intended behavior that has not been implemented.
-- TODO documents define product behavior without becoming a backlog.
+- TODO documents define product behavior, not a backlog.
 - Generated indexes and reports must never become additional authored sources.
 - Tooling should remain language- and domain-neutral.
 

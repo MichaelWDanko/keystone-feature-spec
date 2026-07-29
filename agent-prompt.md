@@ -1,7 +1,7 @@
 # Provision Keystone in this project
 
-Set up this repository to use Keystone without fetching instructions from any
-other file or URL.
+Set up this repository to use Keystone. Do not fetch instructions from another
+file or URL.
 
 ## Provisioning steps
 
@@ -9,12 +9,12 @@ other file or URL.
    requirements, roadmaps, and durable architecture documents. Inspect
    top-level source and executable boundaries when the documents do not make
    the product surfaces clear.
-2. Draft the `Feature context` described below. Identify what is being built,
-   its distinct surfaces or runtimes, shared behavior, and the namespace
-   boundaries those distinctions imply. Do not guess when sources conflict.
+2. Draft the `Feature context` below. Identify the product, its distinct
+   surfaces or runtimes, shared behavior, and the namespace boundaries those
+   distinctions imply. Do not guess when sources conflict.
 3. Identify product behavior that should have a durable Keystone definition.
    Keystone may define the whole product or only selected features.
-4. Separate that behavior by implementation state:
+4. Classify that behavior by implementation state:
    - propose an unprefixed active specification only for behavior that is
      implemented and supported;
    - propose a `TODO.*.md` document for defined behavior that has not been
@@ -23,7 +23,7 @@ other file or URL.
    smallest natural parent. Do not force one common root when a system has
    independent product boundaries.
 6. Show the proposed feature context, filenames, implementation-state
-   classification, and requirements to the user for confirmation before
+   classification, and requirements to the user. Get confirmation before
    creating `KEYSTONE.md` or writing under `feature-spec/`.
 7. After confirmation, create `KEYSTONE.md` from the template below. Replace
    `{{FEATURE_CONTEXT}}` with confirmed project-specific Markdown.
@@ -100,7 +100,7 @@ remove the `TODO.` prefix.
 
 Keystone does not decide what an agent may implement. Follow the user's request
 and repository instructions. Do not implement a TODO document merely because it
-exists unless the task or local guidance calls for that work.
+exists. Implement it only when the task or local guidance calls for that work.
 
 When work defines new product behavior, ask whether it belongs in Keystone. If
 it does and is not implemented, propose the smallest suitable TODO document. If
@@ -206,8 +206,8 @@ natural product boundaries.
 ## TODO documents
 
 A TODO document defines intended behavior that is not implemented. Its
-requirements do not constrain the current product, apply to active descendants,
-or make missing behavior a defect.
+requirements do not constrain the current product, do not apply to active
+descendants, and do not make missing behavior a defect.
 
 TODO documents MUST NOT require backlog metadata such as priority, schedule,
 assignment, estimate, or implementation plan.

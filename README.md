@@ -6,17 +6,17 @@
 contract can still change before `1.0.0`. See
 [Versioning Keystone](VERSIONING.md) and the [changelog](CHANGELOG.md).
 
-Keystone turns product intent into structured Markdown that people and coding
-agents can follow. A project can define an entire product or only the features
-that need a durable contract. Anything else remains undocumented by design.
+Keystone puts product intent in structured Markdown that people and coding
+agents can follow. Define the whole product or only the features that need a
+durable contract. Anything else stays outside Keystone by design.
 
 Keystone keeps two kinds of documents together:
 
-- active specifications describe implemented behavior that must remain true;
-- `TODO.*.md` documents describe intended behavior that has not been built.
+- active specifications define implemented, supported behavior; and
+- `TODO.*.md` documents define intended behavior that is not implemented.
 
-Tests show whether code behaves as expected. Keystone shows whether the code
-matches the product that was defined.
+Tests show whether code behaves as expected. Keystone shows whether it matches
+the defined product.
 
 ## Getting started
 
@@ -44,13 +44,12 @@ your-project/
 
 ## Define as much of the product as needed
 
-`KEYSTONE.md` explains what is being built, distinguishes relevant surfaces,
-and maps them to feature namespaces. Normative product behavior belongs in the
-Markdown files under `feature-spec/`.
+`KEYSTONE.md` explains the product, identifies relevant surfaces, and maps them
+to feature namespaces. Normative product behavior belongs in `feature-spec/`.
 
-A product can define broad guarantees at a namespace root and add detail in
-descendants. For example, `Leash.md` can define product-wide behavior inherited
-by `Leash.Owners.md` and `Leash.Walkers.md`. A monorepo can instead use separate
+A namespace root can define broad guarantees. Its descendants inherit them. For
+example, `Leash.md` defines product-wide behavior inherited by
+`Leash.Owners.md` and `Leash.Walkers.md`. A monorepo can instead use separate
 roots such as `Desktop`, `Server`, and `Shared`.
 
 Keystone does not require complete coverage. A project can define one important
@@ -151,10 +150,9 @@ python3 scripts/explain_feature_spec.py \
   --todo
 ```
 
-The tooling uses only the Python standard library. The explainer resolves
+The tooling uses only the Python standard library. The explainer resolves the
 document structure and groups requirements by source. It does not decide
-whether natural-language requirements conflict or whether implementation
-conforms.
+whether natural-language requirements conflict or whether code conforms.
 
 ## Current status
 
