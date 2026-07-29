@@ -84,12 +84,15 @@ Start with filenames instead of loading every document:
 find feature-spec -maxdepth 1 -type f -name '*.md' -print | sort
 ```
 
-For current work on `Leash.Walkers`, inspect active files in that parent chain
-and active related specifications. For future scheduling work, also inspect:
+For current work on `Leash.Walkers.Availability`, inspect active files in that
+parent chain and active related specifications. For future scheduling work,
+also inspect:
 
 ```text
 feature-spec/
+  Leash.md
   Leash.Walkers.md
+  Leash.Walkers.TimeOff.md
   TODO.Leash.Walkers.Scheduling.md
 ```
 

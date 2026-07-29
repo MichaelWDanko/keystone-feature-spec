@@ -8,3 +8,7 @@ fictional Leash dog-walking app.
 - Settings MUST communicate when a change affects future walks.
 - Safety-related settings MUST be easy to find and review.
 - A failed settings update MUST leave the previous setting unchanged.
+
+## Related specifications
+
+- `Leash.Walks`

@@ -29,6 +29,14 @@ Run its tests:
 python3 -m unittest discover -s tests
 ```
 
+Inspect the resolved context for a feature:
+
+```sh
+python3 scripts/explain_feature_spec.py \
+  examples/feature-spec \
+  Leash.Walkers.Availability
+```
+
 When changing the framework:
 
 1. Update `SPEC.md`.

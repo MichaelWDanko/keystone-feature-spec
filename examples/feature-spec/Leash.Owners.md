@@ -10,3 +10,8 @@ app.
 - An owner MUST be told whether a walk request was submitted, confirmed, or
   declined.
 - Owner views MUST NOT expose another owner's private contact or walk history.
+
+## Related specifications
+
+- `Leash.Walkers.Availability`
+- `Leash.Walks`

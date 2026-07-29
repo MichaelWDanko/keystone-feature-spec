@@ -27,6 +27,8 @@ jobs:
         run: |
           python3 scripts/render_specification.py --check
           python3 scripts/validate_feature_spec.py examples/feature-spec
+          python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Availability
+          python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Scheduling --todo
           python3 -m unittest discover -s tests
 
       - name: Prepare Pages artifact

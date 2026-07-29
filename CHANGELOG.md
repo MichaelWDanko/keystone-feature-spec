@@ -2,6 +2,17 @@
 
 All notable changes to Keystone are documented in this file.
 
+## Unreleased
+
+### Added
+
+- Expand the fictional Leash collection to demonstrate product-wide
+  inheritance, deeper namespaces, related specifications, a narrow exception,
+  and distinct active and TODO feature areas.
+- Add a runnable engineering demo and a feature explainer that reports the
+  applicable document chain and requirements without making semantic
+  conformance claims.
+
 ## [0.2.0] - 2026-07-24
 
 ### Added

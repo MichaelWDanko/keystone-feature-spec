@@ -32,9 +32,13 @@ your-project/
 ├── KEYSTONE.md
 ├── AGENTS.md  (existing or approved)
 └── feature-spec/
+    ├── Leash.md
     ├── Leash.Settings.md
     ├── Leash.Owners.md
     ├── Leash.Walkers.md
+    ├── Leash.Walkers.Availability.md
+    ├── Leash.Walkers.TimeOff.md
+    ├── Leash.Walks.md
     └── TODO.Leash.Walkers.Scheduling.md
 ```
 
@@ -109,15 +113,17 @@ Need something more specific? Add another dot-separated segment.
 `Leash.Walkers.Availability.md` inherits active requirements from
 `Leash.Walkers.md`.
 
-Read the [full specification](SPEC.md), the
-[active example](examples/feature-spec/Leash.Walkers.md), or the
-[TODO example](examples/feature-spec/TODO.Leash.Walkers.Scheduling.md).
+Read the [full specification](SPEC.md), inspect the
+[complete Leash collection](examples/feature-spec), or run the
+[engineering demo](examples/DEMO.md).
 
 ## Repository map
 
 - Root Markdown files define Keystone and explain how to adopt it.
-- [`examples/`](examples/) contains a small example Keystone collection.
-- [`scripts/`](scripts/) contains the validator and website renderer.
+- [`examples/`](examples/) contains a realistic fictional collection and a
+  guided engineering demo.
+- [`scripts/`](scripts/) contains the validator, feature explainer, and website
+  renderer.
 - [`tests/`](tests/) contains validator and version tests.
 - [`site/`](site/) contains the static website and generated specification page.
 
@@ -128,7 +134,27 @@ python3 scripts/validate_feature_spec.py examples/feature-spec
 python3 -m unittest discover -s tests
 ```
 
-The validator uses only the Python standard library.
+Explain the active contract for one feature:
+
+```sh
+python3 scripts/explain_feature_spec.py \
+  examples/feature-spec \
+  Leash.Walkers.Availability
+```
+
+Explain how intended recurring scheduling relates to current behavior:
+
+```sh
+python3 scripts/explain_feature_spec.py \
+  examples/feature-spec \
+  Leash.Walkers.Scheduling \
+  --todo
+```
+
+The tooling uses only the Python standard library. The explainer resolves
+document structure and groups requirements by source. It does not decide
+whether natural-language requirements conflict or whether implementation
+conforms.
 
 ## Current status
 
