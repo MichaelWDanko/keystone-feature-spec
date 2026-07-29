@@ -1,4 +1,4 @@
-# Keystone engineering demo
+# Keystone demo
 
 This walkthrough uses fictional Leash to show Keystone in a realistic
 repository. It takes about ten minutes and requires only Python 3.
