@@ -196,7 +196,7 @@ footer p { margin: 0; }
   .guide-page .guide-hero { min-height: 330px; width: 100%; padding: 4rem 16px; }
   .spec-sample pre { padding: 1.1rem; }
   .spec-sample code { font-size: .62rem; }
-  footer { min-height: 130px; align-items: flex-start; justify-content: center; flex-direction: column; }
+  footer { min-height: 130px; padding-block: 1.5rem; align-items: flex-start; justify-content: center; flex-direction: column; }
   .specification-main { width: min(100% - 32px, 1180px); }
   .specification-intro { padding-top: 3rem; padding-bottom: 2rem; }
   .specification-layout { padding-top: .75rem; padding-bottom: 4.5rem; }

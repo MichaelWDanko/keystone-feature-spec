@@ -163,3 +163,5 @@ usable now, but the contract is not final.
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+[More from Michael W. Danko](https://michaelwdanko.com/)
