@@ -11,8 +11,8 @@ python3 scripts/render_specification.py --check
 python3 -B -m unittest discover -s tests
 ```
 
-The [Pages workflow](../.github/workflows/pages.yml) checks pull requests,
-pushes to main and manual runs. Only a published stable release with a tag
-matching [VERSION](../VERSION) deploys the two public pages, stylesheet
-and domain configuration. Follow the [release steps](../VERSIONING.md#publish-a-release)
-to verify the archive, prompt and live pages.
+The [Pages workflow](../.github/workflows/pages.yml) deploys the two public
+pages, stylesheet and domain configuration after checks pass on a push to
+`main` or a manual run on `main`. Pull requests and release tags run checks
+only. Follow the [release steps](../VERSIONING.md#publish-a-release) to
+verify the archive, prompt and live pages.

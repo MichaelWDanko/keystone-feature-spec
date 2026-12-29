@@ -38,17 +38,17 @@ can change between runs.
    [changelog](CHANGELOG.md). Use the top entry for release notes. Update
    the prompt's embedded contract and regenerate the page from [SPEC.md](SPEC.md).
 2. Run the [contributor checks](CONTRIBUTING.md#check-a-change). Review the
-   same checks on the pull request. A push to the default branch validates
-   the changes without deploying them.
+   same checks on the pull request. A successful push to `main` publishes
+   the site, so prepare versioned downloads before updating the live links.
 3. After release approval, tag the reviewed commit with `v` followed by the
    exact version in `VERSION`. Keep published tags immutable. Check that
    the archive opens, run the checks from the extracted directory and
    verify that the setup link serves the tagged prompt.
 4. Publish a stable GitHub release for that tag with its release notes.
-   The Pages workflow checks the tag against the version in that commit
-   before deploying the static files. If deployment fails, fix the cause
-   and rerun the failed job for that release. A change to the distributed
-   files requires a new version.
-5. Verify the live home page and specification against the tagged files.
+   The release check compares the tag with the version in that commit.
+5. Push the reviewed changes to `main`. The Pages workflow validates and
+   deploys from that branch. To retry a deployment, run the workflow
+   manually on `main`. Keep the published tag unchanged.
+6. Verify the live home page and specification against the tagged files.
    Open the download, setup and example links. Confirm the copied prompt
    URL returns the same prompt. Record release and deployment separately.
