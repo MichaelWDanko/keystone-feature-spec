@@ -3,7 +3,7 @@
 Keystone uses [Semantic Versioning](https://semver.org/) for published framework
 contract versions.
 
-The current version is **0.2.0**. Versions below `1.0.0` are drafts. They are
+The current draft is **0.3.0**. Versions below `1.0.0` are drafts. They are
 usable, but the contract can change as the format is tested and refined.
 
 - A patch release, such as `0.1.1`, fixes errors or clarifies the contract

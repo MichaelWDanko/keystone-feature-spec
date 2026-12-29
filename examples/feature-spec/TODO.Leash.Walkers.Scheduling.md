@@ -1,7 +1,7 @@
 # Leash.Walkers.Scheduling
 
-Defines intended recurring scheduling behavior that has not yet been
-implemented.
+Proposes recurring hours for walkers. The project has not adopted these
+rules for the current product.
 
 ## Requirements
 
@@ -15,4 +15,4 @@ implemented.
 
 - `Leash.Walkers.Availability`
 - `Leash.Walkers.TimeOff`
-- `Leash.Walks`
+- [Walks](Leash.Walks.md). Check bookings.

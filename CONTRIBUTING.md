@@ -9,8 +9,8 @@ intent in multiple representations.
 - Markdown is the authored source of truth.
 - Feature names come from filenames; contributors do not invent IDs.
 - Parent inheritance is structural and deterministic.
-- Active requirements describe implemented, supported behavior.
-- `TODO.*.md` documents define intended behavior that has not been implemented.
+- Active requirements bind the product as soon as the project adopts them.
+- Optional `TODO.*.md` documents describe proposals that do not yet apply.
 - TODO documents define product behavior, not a backlog.
 - Generated indexes and reports must never become additional authored sources.
 - Tooling should remain language- and domain-neutral.
@@ -21,6 +21,7 @@ Run the validator against the examples:
 
 ```sh
 python3 scripts/validate_feature_spec.py examples/feature-spec
+python3 scripts/validate_feature_spec.py docs/proposals/0.3.0/feature-spec
 ```
 
 Run its tests:

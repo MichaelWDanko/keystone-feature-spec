@@ -6,6 +6,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class VersionTests(unittest.TestCase):
+    def test_document_structure_uses_the_validated_example(self):
+        example = ROOT / "examples" / "feature-spec" / "Leash.Walkers.Availability.md"
+        specification = (ROOT / "SPEC.md").read_text(encoding="utf-8")
+        self.assertIn("```markdown\n" + example.read_text(encoding="utf-8") + "```", specification)
+
+    def test_standalone_prompt_embeds_the_current_specification(self):
+        prompt = (ROOT / "agent-prompt.md").read_text(encoding="utf-8")
+        specification = (ROOT / "SPEC.md").read_text(encoding="utf-8")
+        self.assertIn("````markdown\n" + specification + "````", prompt)
+
     def test_version_is_semantic_and_matches_public_surfaces(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         self.assertRegex(version, r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")

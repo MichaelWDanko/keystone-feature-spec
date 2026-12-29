@@ -2,7 +2,7 @@
 
 **Define your product beside the code.**
 
-**Current version: 0.2.0 (draft).** Keystone is usable now, but the framework
+**Keystone 0.3.0 (draft).** Keystone is usable now, but the framework
 contract can still change before `1.0.0`. See
 [Versioning Keystone](VERSIONING.md) and the [changelog](CHANGELOG.md).
 
@@ -10,10 +10,10 @@ Keystone puts product intent in structured Markdown that people and coding
 agents can follow. Define the whole product or only the features that need a
 durable contract. Anything else stays outside Keystone by design.
 
-Keystone keeps two kinds of documents together:
+Keystone uses two kinds of documents.
 
-- active specifications define implemented, supported behavior; and
-- `TODO.*.md` documents define intended behavior that is not implemented.
+- Active specifications define the requirements that apply now.
+- Optional `TODO.*.md` documents describe proposals that do not yet apply.
 
 For example, a dog walker takes Friday off. New requests should stop, but
 what happens to a walk already booked for noon? [Review the change with
@@ -57,62 +57,74 @@ roots such as `Desktop`, `Server`, and `Shared`.
 Keystone does not require complete coverage. A project can define one important
 feature, every product surface, or anything in between.
 
-## Distinguish current behavior from intended behavior
+## Decide when a requirement applies
 
-An unprefixed file is an active Keystone specification:
+An unprefixed file such as `Leash.Walkers.md` defines what the project
+requires now. A team can adopt a requirement before writing code or wait
+until it has verified the behavior. An active requirement stays in force
+if the implementation falls short. Check tests and release notes to see
+what works and what shipped.
 
-```text
-feature-spec/Leash.Walkers.md
-```
+A file such as `TODO.Leash.Walkers.Scheduling.md` describes a proposal.
+Its first heading is `# Leash.Walkers.Scheduling`. A proposal does not
+authorize work or change any active requirements.
 
-Its requirements describe implemented, supported behavior. Applicable
-implementation and tests must conform to it.
+An active file and a proposal may cover the same feature. When a proposal
+takes effect, merge the adopted rules into the active file. Keep only
+the remaining proposal in the TODO file. If you withdraw a proposal,
+leave the existing commitments intact.
 
-A file prefixed with `TODO.` defines behavior that has not been implemented:
+## Write a feature specification
 
-```text
-feature-spec/TODO.Leash.Walkers.Scheduling.md
-```
-
-The prefix is not part of the target feature name, so its first heading remains:
-
-```markdown
-# Leash.Walkers.Scheduling
-```
-
-TODO documents are product definitions, not backlog items. They do not assign,
-prioritize, schedule, or authorize work. When someone chooses to implement one,
-its requirements define what the completed feature must do. After the behavior
-is implemented and verified, reconcile it with any matching active
-specification and remove the `TODO.` prefix.
-
-An active specification and TODO document may target the same feature:
-
-```text
-feature-spec/Leash.Walkers.md
-feature-spec/TODO.Leash.Walkers.md
-```
-
-The active file governs the current product. The TODO file defines its intended
-replacement or expansion. They must be reconciled when the TODO behavior ships.
-
-## Write product requirements, not implementation instructions
-
-Describe what a feature must do, not how its code is built:
+Use a single `## Requirements` section. Give each requirement a dash bullet
+and an uppercase keyword such as `MUST`, `SHOULD` or `MAY`. Optional `###`
+headings group rules without ending the section.
 
 ```markdown
-# Leash.Walkers
+# Leash.Walkers.Availability
 
 ## Requirements
 
-- Every walker profile MUST identify the walker and their service area.
-- An unavailable walker MUST NOT be assigned a new walk.
-- Updating one walker profile MUST NOT change another walker profile.
+### New requests
+
+- Availability MUST be evaluated for the requested time and service area.
+
+### Confirmed walks
+
+- A walker who becomes unavailable MUST NOT disappear from walks that are
+  already confirmed.
+
+## Related specifications
+
+- [Walks](Leash.Walks.md). Check the rules for confirming a walk.
 ```
 
-Need something more specific? Add another dot-separated segment.
-`Leash.Walkers.Availability.md` inherits active requirements from
-`Leash.Walkers.md`.
+The [complete example](examples/feature-spec/Leash.Walkers.Availability.md)
+includes an exception to the rule inherited from `Leash.Walkers.md`.
+The link to Walks gives a reviewer another file to consult. It doesn't
+make Availability inherit the rules in Walks.
+
+## Upgrading from 0.2.0
+
+Run the validator against your own directory before relying on a report.
+It reads the files without changing them.
+
+```sh
+python3 scripts/validate_feature_spec.py path/to/feature-spec
+```
+
+- Move rules under one `## Requirements` heading. Change a group such as
+  `## Confirmed walks` to `### Confirmed walks` inside that section.
+  Keep descriptive sections and indexes separate.
+- Use top-level dash bullets with a visible requirement keyword. Indent
+  continuation lines by at least two spaces. Move nested rules to their
+  own top-level bullets and put examples inside code fences.
+- Check each related entry names one local document. Keep existing names
+  in backticks or use a Markdown link with an optional explanation.
+- Give each exception a `###` heading, an ancestor in backticks after
+  `Source:`, and separate nonempty `Exception:` and `Rationale:` fields.
+- Review when the rules take effect with the project owner. Existing
+  filenames still work. Changing the format alone doesn't approve a proposal.
 
 Read the [full specification](SPEC.md), inspect the
 [complete Leash collection](examples/feature-spec), or
@@ -121,6 +133,8 @@ Read the [full specification](SPEC.md), inspect the
 ## Repository map
 
 - Root Markdown files define Keystone and explain how to adopt it.
+- [Keystone’s own requirements](docs/proposals/0.3.0/feature-spec/) describe
+  the approved 0.3.0 decisions in Keystone format.
 - [`examples/`](examples/) contains a realistic fictional collection and a
   guided engineering demo.
 - [`scripts/`](scripts/) contains the validator, feature explainer, and website
@@ -158,9 +172,8 @@ whether natural-language requirements conflict or whether code conforms.
 
 ## Current status
 
-Keystone `0.2.0` is an early framework release. Its active specifications,
-TODO documents, filename, inheritance, exception, and reference rules are
-usable now, but the contract is not final.
+The `0.3.0` draft includes the approved document states and format.
+It is still under review and has no release tag yet.
 
 ## License
 

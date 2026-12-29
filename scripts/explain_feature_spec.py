@@ -14,26 +14,8 @@ def existing_keys(
     documents: dict[str, validator.Document], names: list[str], *, todo: bool = False
 ) -> list[str]:
     prefix = validator.TODO_PREFIX if todo else ""
-    return [f"{prefix}{name}" for name in names if f"{prefix}{name}" in documents]
-
-
-def section_items(document: validator.Document, title: str) -> list[str]:
-    items: list[str] = []
-    for _, line in validator.section_lines(document, title):
-        if line.startswith("- "):
-            items.append(line[2:])
-        elif items and line.startswith("  "):
-            items[-1] += " " + line.strip()
-    return items
-
-
-def related_keys(document: validator.Document) -> list[str]:
-    keys: list[str] = []
-    for _, line in validator.section_lines(document, "Related specifications"):
-        match = validator.REFERENCE_PATTERN.fullmatch(line)
-        if match:
-            keys.append(match.group(1))
-    return keys
+    keys = (prefix + name for name in names)
+    return [key for key in keys if key in documents and documents[key].is_todo == todo]
 
 
 def print_documents(
@@ -58,12 +40,13 @@ def print_requirements(
         return
     print(f"\n{heading}")
     for key in keys:
-        requirements = section_items(documents[key], "Requirements")
-        if not requirements:
-            continue
         print(f"\n{key}")
-        for requirement in requirements:
-            print(f"- {requirement}")
+        group = ""
+        for requirement in documents[key].requirements:
+            if group != requirement.group:
+                group = requirement.group
+                print(f"### {group}")
+            print(f"- {requirement.text}")
 
 
 def print_exceptions(
@@ -72,33 +55,30 @@ def print_exceptions(
 ) -> None:
     printed_heading = False
     for key in keys:
-        lines = [
-            line.strip()
-            for _, line in validator.section_lines(documents[key], "Exceptions")
-            if line.strip()
-        ]
-        if not lines:
+        if not documents[key].exceptions:
             continue
         if not printed_heading:
             print("\nDeclared exceptions")
             printed_heading = True
         print(f"\n{key}")
-        for line in lines:
-            print(line.removeprefix("### "))
+        for entry in documents[key].exceptions:
+            print(entry.heading)
+            for label, (_, value) in entry.fields.items():
+                print(f"{label}: {value}")
 
 
 def explain(root: Path, feature: str, *, todo: bool) -> int:
-    documents, errors = validator.load_documents(root)
-    errors.extend(validator.validate_sections(documents))
-    errors.extend(validator.validate_references(documents))
-    errors.extend(validator.validate_exceptions(documents))
+    if not root.is_dir():
+        print(f"error: {root} is not a directory", file=sys.stderr)
+        return 2
+    documents, errors = validator.validate_collection(root)
     if errors:
         for error in errors:
             print(f"error: {error}", file=sys.stderr)
         return 1
 
     target_key = f"{validator.TODO_PREFIX if todo else ''}{feature}"
-    if target_key not in documents:
+    if target_key not in documents or documents[target_key].is_todo != todo:
         state = "TODO document" if todo else "active specification"
         print(f"error: no {state} found for {feature!r}", file=sys.stderr)
         return 2
@@ -108,7 +88,7 @@ def explain(root: Path, feature: str, *, todo: bool) -> int:
     active_parents = existing_keys(documents, parent_names)
 
     if todo:
-        matching_active = [feature] if feature in documents else []
+        matching_active = existing_keys(documents, [feature])
         todo_parents = existing_keys(documents, parent_names, todo=True)
         read_order = active_parents + matching_active + todo_parents + [target_key]
         active_context = active_parents + matching_active
@@ -118,12 +98,14 @@ def explain(root: Path, feature: str, *, todo: bool) -> int:
         active_context = read_order
         todo_context = []
 
-    related = related_keys(target)
-
     print(f"Feature: {feature}")
     print(f"State: {'TODO' if todo else 'active'}")
     print_documents("Read order", read_order, documents)
-    print_documents("Related specifications", related, documents)
+    if target.related:
+        print("\nRelated specifications")
+        for reference in target.related:
+            state = "TODO" if documents[reference.target].is_todo else "active"
+            print(f"- {reference.target} ({state}){reference.note}")
     print_requirements("Effective active requirements", active_context, documents)
     print_requirements("Intended TODO requirements", todo_context, documents)
     print_exceptions(read_order, documents)

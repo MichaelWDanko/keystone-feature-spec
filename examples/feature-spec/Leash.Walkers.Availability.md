@@ -4,11 +4,16 @@ Defines how current walker availability affects the walks an owner can request.
 
 ## Requirements
 
+### New requests
+
 - Availability MUST be evaluated for the requested time and service area.
-- A walker who becomes unavailable MUST NOT disappear from walks that are
-  already confirmed.
 - An availability change MUST be visible to the walker before it affects new
   requests.
+
+### Confirmed walks
+
+- A walker who becomes unavailable MUST NOT disappear from walks that are
+  already confirmed.
 
 ## Exceptions
 
@@ -24,4 +29,4 @@ walker's recurring availability.
 
 ## Related specifications
 
-- `Leash.Walks`
+- [Walks](Leash.Walks.md). Check the rules for confirming a walk.

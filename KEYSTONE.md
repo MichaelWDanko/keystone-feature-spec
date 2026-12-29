@@ -1,17 +1,17 @@
 # Keystone agent guidance
 
-This project uses Keystone to define product behavior beside the code. The
-Markdown files in `feature-spec/` are the durable source of truth for the parts
-of the product this project chooses to define.
+This repository uses Keystone for its own [0.3.0 product requirements](docs/proposals/0.3.0/feature-spec/).
+Start with [Keystone](docs/proposals/0.3.0/feature-spec/Keystone.md), then read
+[document states](docs/proposals/0.3.0/feature-spec/Keystone.State.md) and
+[document format](docs/proposals/0.3.0/feature-spec/Keystone.Format.md) as needed.
 
-Unprefixed files are active Keystone specifications. They describe implemented,
-supported behavior. Implementation and tests MUST follow their applicable
+Unprefixed files are active Keystone specifications. They describe behavior the
+project requires now. Implementation and tests MUST follow their applicable
 requirements. A mismatch is a defect to resolve explicitly.
 
-Files prefixed with `TODO.` define intended behavior that has not been
-implemented. They are not active specifications and do not constrain the
-current product. When work implements a TODO document, its requirements define
-what the completed feature must do.
+Files prefixed with `TODO.` define intended behavior that does not yet bind the
+current product. They are not active specifications. When the project chooses
+to implement a TODO document, its requirements define the intended behavior.
 
 ## Feature context
 
@@ -20,27 +20,16 @@ whole product or selected features. This repository contains the framework
 contract, reusable agent guidance, a validator, examples, and the static
 documentation site.
 
-This repository has three surfaces:
+[SPEC.md](SPEC.md) defines the portable contract for adopters.
+Keep the standalone [setup prompt](agent-prompt.md), tools, examples and
+generated site consistent with that contract. The [Leash collection](examples/feature-spec/)
+is a fictional example and has its own independent requirements.
 
-- `KEYSTONE.md` gives agents product context and navigation guidance;
-- `feature-spec/` defines current and intended behavior through
-  flat, dot-namespaced Markdown files; and
-- the validator and rendered documentation explain and check the framework
-  without becoming another source of product requirements.
-
-Use `README.md` for the project overview and setup instructions. Use `AGENTS.md`
-for repository-wide working rules. Keep enough context here for an agent to
-choose the right feature namespace without inferring product boundaries from
-source files.
-
-Product context here is descriptive. Normative product behavior belongs in
-active or TODO documents under `feature-spec/`.
-
-## Before changing implemented behavior
+## Before changing an active feature
 
 An agent MUST:
 
-1. list the filenames in `feature-spec/`;
+1. list the filenames in the relevant collection;
 2. ignore unrelated `TODO.*.md` files;
 3. identify the most specific active specification affected by the work;
 4. read its active namespace parents from least specific to most specific;
@@ -50,10 +39,10 @@ An agent MUST:
    specification; and
 8. report conflicts instead of silently weakening or removing a requirement.
 
-## When working on unimplemented behavior
+## When working on a proposal
 
-When a task concerns future behavior, inspect matching `TODO.*.md` files. Before
-implementing a TODO document, read:
+When a task concerns a proposal, look for matching `TODO.*.md` files.
+Before implementing a TODO document, read:
 
 1. its applicable active parent chain;
 2. an active specification with the same feature name, when present;
@@ -61,41 +50,30 @@ implementing a TODO document, read:
 4. the target TODO document; and
 5. its related documents.
 
-Reconcile conflicts between the current active behavior and intended TODO
-behavior explicitly. Once the behavior is implemented and verified, reconcile
-the TODO document with any active specification that has the same feature name,
-then remove the `TODO.` prefix. The resulting active specification must describe
-the behavior that now exists.
+When the project adopts all or part of a proposal, reconcile conflicts and
+merge the adopted rules into the active document. Preserve existing
+commitments, exceptions and references. Keep only outstanding proposals in
+the TODO file. The project may adopt a rule before implementing it.
 
 Keystone does not decide what an agent may implement. Follow the user's request
 and the repository's operating instructions. Do not implement a TODO document
 merely because it exists unless the task or local guidance calls for that work.
 
 When work defines new product behavior, ask whether it belongs in Keystone. If
-it does and is not yet implemented, propose the smallest suitable TODO document.
-If it is already implemented, propose an active specification. Get confirmation
-before writing either.
+it belongs to the current product, propose the smallest suitable active
+specification. For proposals, follow the project's choice of TODO files or
+an external tracker. Get confirmation before writing specifications.
 
 ## Navigate `feature-spec/` efficiently
 
 Start with filenames instead of loading every document:
 
 ```sh
-find feature-spec -maxdepth 1 -type f -name '*.md' -print | sort
+find docs/proposals/0.3.0/feature-spec -maxdepth 1 -type f -name '*.md' -print | sort
 ```
 
-For current work on `Leash.Walkers.Availability`, inspect active files in that
-parent chain and active related specifications. For future scheduling work,
-also inspect:
+Use `examples/feature-spec/` instead when reviewing the Leash examples.
 
-```text
-feature-spec/
-  Leash.md
-  Leash.Walkers.md
-  Leash.Walkers.TimeOff.md
-  TODO.Leash.Walkers.Scheduling.md
-```
-
-The `TODO.` prefix records implementation state. Remove it before deriving the
+The `TODO.` prefix records proposal state. Remove it before deriving the
 target feature name and parent chain. Use targeted searches to find relevant
 cross-cutting requirements; do not concatenate the whole directory by default.

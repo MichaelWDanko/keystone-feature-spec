@@ -69,8 +69,9 @@ before Sam saves it.
 
 The `TODO.` prefix keeps those requirements out of today’s time-off feature.
 A reviewer can use them to plan recurring hours without treating the
-missing weekly control as a bug. The project still decides whether to
-build it.
+missing weekly control as a bug. If Leash adopts the rules before the
+first implementation, the team can review that work against an active
+specification from the start.
 
 ## Run the example locally
 
@@ -94,13 +95,15 @@ python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Time
 
 The report lists the three files in the table above in order, groups
 requirements by source and lists the two related features separately.
-To see the daily limit, look for **Declared exceptions** in this report.
+Next, look up Availability and find the daily limit under **Declared exceptions**.
 
 ```sh
 python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Availability
 ```
 
-Finally, include `--todo` to review the proposed weekly schedule.
+Under Availability, compare the **New requests** and **Confirmed walks**
+groups. The link to Walks appears separately with a note explaining when
+to consult it. Finally, include `--todo` to review the proposed weekly schedule.
 
 ```sh
 python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Scheduling --todo
