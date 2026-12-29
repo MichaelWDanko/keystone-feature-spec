@@ -17,10 +17,14 @@ SPEC.loader.exec_module(validator)
 
 class ValidatorTests(unittest.TestCase):
     def test_keystone_validates_its_own_requirements(self) -> None:
-        root = SCRIPT.parents[1] / "docs" / "proposals" / "0.3.0" / "feature-spec"
+        root = SCRIPT.parents[1] / "feature-spec"
         documents, errors = validator.validate_collection(root)
         self.assertEqual(errors, [])
-        for name in ("Keystone", "Keystone.State", "Keystone.Format"):
+        for name in (
+            "Keystone", "Keystone.State", "Keystone.Format", "Keystone.Adoption",
+            "Keystone.Publication", "Keystone.Tools", "Keystone.Tools.Validation",
+            "Keystone.Tools.Impact", "Keystone.Tools.Explanation",
+        ):
             self.assertIn(name, documents)
             self.assertFalse(documents[name].is_todo)
 
@@ -64,7 +68,7 @@ class ValidatorTests(unittest.TestCase):
             )
             documents, errors = validator.validate_collection(root)
             self.assertTrue(
-                any("applicable existing namespace parent" in error for error in errors)
+                any("applicable existing namespace parent" in error.message for error in errors)
             )
 
     def test_accepts_todo_document_with_target_name_heading(self) -> None:
@@ -127,7 +131,7 @@ class ValidatorTests(unittest.TestCase):
                 "\n## Related specifications\n\n- `TODO.Settings.Accounts`\n",
             )
             documents, errors = validator.validate_collection(root)
-            self.assertTrue(any("must not depend on TODO" in error for error in errors))
+            self.assertTrue(any("must not depend on TODO" in error.message for error in errors))
 
     def test_active_exception_cannot_reference_todo_parent(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -146,7 +150,7 @@ class ValidatorTests(unittest.TestCase):
             )
             documents, errors = validator.validate_collection(root)
             self.assertTrue(
-                any("applicable existing namespace parent" in error for error in errors)
+                any("applicable existing namespace parent" in error.message for error in errors)
             )
 
     def test_rejects_unknown_related_specification(self) -> None:
@@ -158,7 +162,7 @@ class ValidatorTests(unittest.TestCase):
                 "\n## Related specifications\n\n- `Missing.Specification`\n",
             )
             documents, errors = validator.validate_collection(root)
-            self.assertTrue(any("unknown related specification" in error for error in errors))
+            self.assertTrue(any("unknown related specification" in error.message for error in errors))
 
     def test_duplicate_fields_are_local_to_their_exception(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -174,9 +178,9 @@ class ValidatorTests(unittest.TestCase):
             )
             _, errors = validator.validate_collection(root)
             self.assertEqual(len(errors), 2, errors)
-            self.assertIn("Temporary: duplicate Rationale", errors[0])
-            self.assertIn("first declared on line 11", errors[0])
-            self.assertIn("Second: provide a nonempty Exception:", errors[1])
+            self.assertIn("Temporary: duplicate Rationale", errors[0].message)
+            self.assertIn("first declared on line 11", errors[0].message)
+            self.assertIn("Second: provide a nonempty Exception:", errors[1].message)
 
     def test_reserved_sections_cannot_repeat(self) -> None:
         for heading in ("Exceptions", "Related specifications"):
@@ -184,7 +188,7 @@ class ValidatorTests(unittest.TestCase):
                 root = Path(directory)
                 self.write(root, "Settings", f"## {heading}\n## {heading}\n")
                 _, errors = validator.validate_collection(root)
-                self.assertTrue(any(f"duplicate ## {heading}" in e for e in errors), errors)
+                self.assertTrue(any(f"duplicate ## {heading}" in e.message for e in errors), errors)
 
     def test_keywords_may_touch_punctuation_but_not_appear_only_in_code(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -199,14 +203,14 @@ class ValidatorTests(unittest.TestCase):
             doc, errors = validator.validate_collection(root)
             self.assertEqual(len(doc["Settings"].requirements), 3)
             self.assertEqual(len(errors), 2, errors)
-            self.assertTrue(all("keyword" in e for e in errors))
+            self.assertTrue(all("keyword" in e.message for e in errors))
 
     def test_rejects_status_section(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.write(root, "Settings", "\n## Status\n\nImplemented\n")
             documents, errors = validator.validate_collection(root)
-            self.assertTrue(any("'Status' is not" in error for error in errors))
+            self.assertTrue(any("'Status' is not" in error.message for error in errors))
 
     def test_rejects_verification_section(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -217,7 +221,7 @@ class ValidatorTests(unittest.TestCase):
                 "\n## Verification\n\n- Confirm settings persist.\n",
             )
             documents, errors = validator.validate_collection(root)
-            self.assertTrue(any("'Verification' is not" in error for error in errors))
+            self.assertTrue(any("'Verification' is not" in error.message for error in errors))
 
 
 if __name__ == "__main__":

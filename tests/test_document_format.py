@@ -1,4 +1,4 @@
-"""End-to-end coverage for the Keystone 0.3.0 document format."""
+"""End-to-end coverage for the Keystone document format."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATE = ROOT / "scripts" / "validate_feature_spec.py"
+IMPACT = ROOT / "scripts" / "impact_feature_spec.py"
 EXPLAIN = ROOT / "scripts" / "explain_feature_spec.py"
 
 
@@ -31,6 +32,70 @@ class DocumentFormatTests(unittest.TestCase):
             text=True,
             check=False,
         )
+
+    def test_all_commands_agree_across_states_missing_parents_and_cycles(self) -> None:
+        def feature(key, extra=""):
+            name = key.removeprefix("TODO.")
+            return f"# {name}\n## Requirements\n- {key} MUST work.\n" + extra
+
+        def exception(source):
+            return (
+                "## Exceptions\n### Limited access\n"
+                f"Source: `{source}`\nException: Readers MAY wait.\nRationale: Offline.\n"
+            )
+
+        child = "App.Team.Queue"
+        documents = {
+            "App": "## Related specifications\n- `Bridge`\n",
+            "TODO.App": "",
+            child: exception("App") + "## Related specifications\n- `App`. First.\n- [Again](App.md). Second.\n",
+            "TODO." + child: exception("TODO.App") + "## Related specifications\n- `TODO.App`\n",
+            "App.Z": "## Related specifications\n- `App`\n",
+            "Bridge": "## Related specifications\n- `App`\n",
+            "Apparel": "## Related specifications\n- `Bridge`\n",
+        }
+        root = self.collection({key + ".md": feature(key, extra) for key, extra in documents.items()})
+        before = {path: path.read_bytes() for path in root.iterdir()}
+        check = self.run_tool(VALIDATE, root, "--migration")
+        self.assertEqual(check.returncode, 0, check.stderr)
+        self.assertIn("5 active specifications and 2 TODO documents", check.stdout)
+        self.assertIn("7 requirements, 2 exceptions, 7 related entries", check.stdout)
+
+        current = self.run_tool(EXPLAIN, root, child)
+        self.assertEqual(current.returncode, 0, current.stderr)
+        self.assertNotIn("TODO.", current.stdout)
+        self.assertNotIn("Bridge MUST", current.stdout)
+        proposal = self.run_tool(EXPLAIN, root, child, "--todo")
+        self.assertEqual(proposal.returncode, 0, proposal.stderr)
+        rules = [line for line in proposal.stdout.splitlines() if "MUST work" in line]
+        order = ["App", child, "TODO.App", "TODO." + child]
+        self.assertEqual(rules, [f"- {key} MUST work. [{key}.md:3]" for key in order])
+        for key in (child, "TODO." + child):
+            self.assertIn(f"[{key}.md:5]", proposal.stdout)
+            self.assertIn(f"Rationale: Offline. [{key}.md:8]", proposal.stdout)
+        self.assertIn("TODO.App (TODO) [TODO.App.Team.Queue.md:10]", proposal.stdout)
+
+        report = self.run_tool(IMPACT, root, "App")
+        self.assertEqual(report.returncode, 0, report.stderr)
+        self.assertIn("Future TODO context\n- TODO.App (TODO)", report.stdout)
+        self.assertIn("TODO descendants\n- TODO.App.Team.Queue (TODO)", report.stdout)
+        self.assertIn("Source: `App` [App.Team.Queue.md:6]", report.stdout)
+        self.assertNotIn("Apparel", report.stdout)
+        citations = [line for line in report.stdout.splitlines() if " -> " in line]
+        self.assertEqual(citations, [
+            "- App.Team.Queue (active) -> App [App.Team.Queue.md:10]. First.",
+            "- App.Team.Queue (active) -> App [App.Team.Queue.md:11]. Second.",
+            "- App.Z (active) -> App [App.Z.md:5]",
+            "- Bridge (active) -> App [Bridge.md:5]",
+        ])
+        future = self.run_tool(IMPACT, root, "App", "--todo")
+        self.assertEqual(future.returncode, 0, future.stderr)
+        self.assertIn("Matching active definition\n- App (active)", future.stdout)
+        self.assertIn("Source: `TODO.App` [TODO.App.Team.Queue.md:6]", future.stdout)
+        self.assertIn("-> TODO.App [TODO.App.Team.Queue.md:10]", future.stdout)
+        self.assertNotIn("Active descendants", future.stdout)
+        self.assertNotIn("Bridge", future.stdout)
+        self.assertEqual(before, {path: path.read_bytes() for path in root.iterdir()})
 
     def test_accepts_groups_wrapping_links_and_complete_exception(self) -> None:
         root = self.collection(
@@ -245,6 +310,9 @@ Rationale: This exception has no source or statement.
             "- `Leash.Walks`, `Leash.Settings`\n",
             "- [Walks](Leash.Missing.md)\n",
             "- [Walks](Leash.walks.md)\n",
+            "- [   ](Leash.Walks.md)\n",
+            "- [Walks](Leash.Walks.md) followed by [Settings](Leash.Settings.md)\n",
+            "- [Walks](Leash.Walks.md?mode=full)\n",
             "- [Walks](../Leash.Walks.md)\n",
             "- [Walks](sub/Leash.Walks.md)\n",
             "- [Walks](https://example.test/Leash.Walks.md)\n",

@@ -64,9 +64,13 @@ class ExplainerTests(unittest.TestCase):
             )
             self.assertIn("- Leash.Walks (active)", report)
             self.assertIn("- Leash MUST protect users.", report)
+            self.assertIn("[Leash.md:5]", report)
             self.assertIn("- Availability MUST be current.", report)
+            self.assertIn("[Leash.Walkers.Availability.md:5]", report)
             self.assertIn("Declared exceptions", report)
             self.assertIn("Source: `Leash.Walkers`", report)
+            self.assertIn("[Leash.Walkers.Availability.md:11]", report)
+            self.assertIn("[Leash.Walkers.Availability.md:19]", report)
             self.assertIn("This report resolves document structure.", report)
 
     def test_explains_matching_active_and_todo_documents_separately(self) -> None:
@@ -106,6 +110,20 @@ class ExplainerTests(unittest.TestCase):
                 report.index("A walker MUST set recurring hours.", todo_start),
                 todo_start,
             )
+
+    def test_missing_target_reports_active_parent_context_on_stderr(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write(root, "Leash.md", "Leash", "Leash MUST protect users.")
+            self.write(root, "Leash.Walkers.md", "Leash.Walkers", "Walkers MUST have profiles.")
+            errors, output = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stderr(errors), contextlib.redirect_stdout(output):
+                result = explainer.explain(root, "Leash.Walkers.Missing", todo=False)
+            self.assertEqual(result, 2)
+            self.assertIn("no active specification found", errors.getvalue())
+            self.assertIn("Existing active parents", errors.getvalue())
+            self.assertIn("Leash.Walkers", errors.getvalue())
+            self.assertEqual(output.getvalue(), "")
 
 
 if __name__ == "__main__":

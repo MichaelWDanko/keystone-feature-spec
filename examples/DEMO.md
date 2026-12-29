@@ -75,56 +75,51 @@ specification from the start.
 
 ## Run the example locally
 
-You can follow the links above without installing anything. To see what
-the tools report, download or clone the [Keystone repository](https://github.com/MichaelWDanko/keystone-feature-spec)
-and run these commands from its root with Python 3.9 or later. The tools
-use the Python standard library.
-
-Check the example files first.
+[Download Keystone 1.0.0](https://github.com/MichaelWDanko/keystone-feature-spec/archive/refs/tags/v1.0.0.zip)
+and run these commands from the extracted folder with Python 3.9 or later.
 
 ```sh
 python3 scripts/validate_feature_spec.py examples/feature-spec
-```
-
-Expect seven active specifications and one TODO document. Now look up
-Sam’s day off.
-
-```sh
 python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.TimeOff
 ```
 
-The report lists the three files in the table above in order, groups
-requirements by source and lists the two related features separately.
-Next, look up Availability and find the daily limit under **Declared exceptions**.
+Expect seven active files, one proposal, 31 requirements, one exception
+and 12 related entries. The explanation follows the three files in the
+table. Walks appears twice because both Walkers and Time off link to it.
+Those links tell you where to look without adding the rules from Walks.
+
+Now suppose a teammate wants to change which walkers can receive a request.
+Start with the shared rule and check who depends on it.
 
 ```sh
+python3 scripts/impact_feature_spec.py examples/feature-spec Leash.Walkers
 python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Availability
 ```
 
-Under Availability, compare the **New requests** and **Confirmed walks**
-groups. The link to Walks appears separately with a note explaining when
-to consult it. Finally, include `--todo` to review the proposed weekly schedule.
+Availability and Time off inherit the rule. Availability also cites it in
+the daily capacity exception. Walks links to it directly. Check whether the
+new wording still lets Leash prevent overbooking. Recurring scheduling
+appears separately because it is still a proposal.
 
 ```sh
 python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Scheduling --todo
 ```
 
-The current walker rules appear under **Effective active requirements**.
-The weekly scheduling rules appear under **Intended TODO requirements**.
-The tools show you where the requirements came from. A reviewer still
-has to decide whether the change fits, and tests have to show what the
-app actually does.
+Compare **Effective active requirements** with **Intended TODO requirements**.
+The report separates what applies today from what would change. Try the
+[invalid examples](invalid/README.md) to see how the tools flag a missing
+link, a misplaced rule and a reference to the wrong ancestor.
 
 ## Try the same review with a coding agent
 
-Give an agent access to this repository and ask it to review a suggestion
-without editing anything.
+Give an agent access to this example and ask for a review without edits.
 
 > A walker marks Friday unavailable. We plan to cancel their confirmed
 > walks for Friday and notify each owner. Review this against the active
 > Leash specifications in `examples/feature-spec/`. Which rule decides
 > whether we can do that? Cite the file and suggest what to test.
 
-A useful review should catch that notifying the owner still leaves a
-confirmed walk canceled. To honor the existing time-off rule, keep the
-noon walk and block new requests for that date.
+Notifying the owner still leaves a confirmed walk canceled. The active
+time-off rule prohibits that. Keep the noon walk and block new requests.
+A reviewer can reach that conclusion from the files. Tests still need to
+show whether the app actually does both.

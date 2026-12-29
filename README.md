@@ -1,182 +1,124 @@
 # Keystone
 
-**Define your product beside the code.**
+**Keystone 1.0.0**
 
-**Keystone 0.3.0 (draft).** Keystone is usable now, but the framework
-contract can still change before `1.0.0`. See
-[Versioning Keystone](VERSIONING.md) and the [changelog](CHANGELOG.md).
+Keep product requirements in Markdown beside the code. Start with a decision
+someone might otherwise have to make twice. In Leash, a fictional dog-walking
+app, a walker marks Friday unavailable. What happens to the walk someone
+already booked for noon?
 
-Keystone puts product intent in structured Markdown that people and coding
-agents can follow. Define the whole product or only the features that need a
-durable contract. Anything else stays outside Keystone by design.
+[Review the Friday change](examples/DEMO.md) or read the
+[specification](SPEC.md). Keystone's own [product requirements](feature-spec/)
+use the same format.
 
-Keystone uses two kinds of documents.
+## Try one feature
 
-- Active specifications define the requirements that apply now.
-- Optional `TODO.*.md` documents describe proposals that do not yet apply.
+[Download Keystone 1.0.0](https://github.com/MichaelWDanko/keystone-feature-spec/archive/refs/tags/v1.0.0.zip)
+and open a terminal in the extracted folder. The tools use Python 3.9 or
+later and its standard library. You can also read and write the files
+without installing anything.
 
-For example, a dog walker takes Friday off. New requests should stop, but
-what happens to a walk already booked for noon? [Review the change with
-Keystone](examples/DEMO.md) to see how the requirements guide the decision
-and which cases to test.
+### Write it yourself
 
-## Getting started
-
-Give [`agent-prompt.md`](agent-prompt.md) to a coding agent. It drafts the
-product context, adds `KEYSTONE.md`, updates existing agent guidance, asks
-before creating `AGENTS.md`, and proposes a focused set of active and TODO
-documents for approval.
-
-The setup adds:
-
-```text
-your-project/
-├── KEYSTONE.md
-├── AGENTS.md  (existing or approved)
-└── feature-spec/
-    ├── Leash.md
-    ├── Leash.Settings.md
-    ├── Leash.Owners.md
-    ├── Leash.Walkers.md
-    ├── Leash.Walkers.Availability.md
-    ├── Leash.Walkers.TimeOff.md
-    ├── Leash.Walks.md
-    └── TODO.Leash.Walkers.Scheduling.md
-```
-
-## Define as much of the product as needed
-
-`KEYSTONE.md` explains the product, identifies relevant surfaces, and maps them
-to feature namespaces. Normative product behavior belongs in `feature-spec/`.
-
-A namespace root can define broad guarantees. Its descendants inherit them. For
-example, `Leash.md` defines product-wide behavior inherited by
-`Leash.Owners.md` and `Leash.Walkers.md`. A monorepo can instead use separate
-roots such as `Desktop`, `Server`, and `Shared`.
-
-Keystone does not require complete coverage. A project can define one important
-feature, every product surface, or anything in between.
-
-## Decide when a requirement applies
-
-An unprefixed file such as `Leash.Walkers.md` defines what the project
-requires now. A team can adopt a requirement before writing code or wait
-until it has verified the behavior. An active requirement stays in force
-if the implementation falls short. Check tests and release notes to see
-what works and what shipped.
-
-A file such as `TODO.Leash.Walkers.Scheduling.md` describes a proposal.
-Its first heading is `# Leash.Walkers.Scheduling`. A proposal does not
-authorize work or change any active requirements.
-
-An active file and a proposal may cover the same feature. When a proposal
-takes effect, merge the adopted rules into the active file. Keep only
-the remaining proposal in the TODO file. If you withdraw a proposal,
-leave the existing commitments intact.
-
-## Write a feature specification
-
-Use a single `## Requirements` section. Give each requirement a dash bullet
-and an uppercase keyword such as `MUST`, `SHOULD` or `MAY`. Optional `###`
-headings group rules without ending the section.
+In a new project, create `feature-spec/Leash.Walkers.TimeOff.md` with these
+contents. The [one-file example](examples/quickstart/feature-spec/Leash.Walkers.TimeOff.md)
+is ready to run.
 
 ```markdown
-# Leash.Walkers.Availability
+# Leash.Walkers.TimeOff
 
 ## Requirements
 
-### New requests
-
-- Availability MUST be evaluated for the requested time and service area.
-
-### Confirmed walks
-
-- A walker who becomes unavailable MUST NOT disappear from walks that are
-  already confirmed.
-
-## Related specifications
-
-- [Walks](Leash.Walks.md). Check the rules for confirming a walk.
+- Marking a date unavailable MUST prevent new requests for that date.
+- Marking a date unavailable MUST NOT cancel or alter a confirmed walk.
 ```
 
-The [complete example](examples/feature-spec/Leash.Walkers.Availability.md)
-includes an exception to the rule inherited from `Leash.Walkers.md`.
-The link to Walks gives a reviewer another file to consult. It doesn't
-make Availability inherit the rules in Walks.
+One file is enough. You can add parents, project guidance and proposals
+as you need them.
 
-## Upgrading from 0.2.0
+### Set it up with an agent
 
-Run the validator against your own directory before relying on a report.
-It reads the files without changing them.
+Give your coding agent the [standalone setup prompt](agent-prompt.md).
+For the same example, ask it to record both decisions above in
+`feature-spec/Leash.Walkers.TimeOff.md` as current requirements. Review
+the proposed files, wording and any guidance edits before you confirm.
+The prompt asks the agent to preserve existing decisions and clarify
+uncertainty. It includes the whole standard and works offline.
+
+### Check the result
+
+From the extracted Keystone folder, run these commands. Replace
+`examples/quickstart/feature-spec` with your collection's path to check
+your own files.
 
 ```sh
-python3 scripts/validate_feature_spec.py path/to/feature-spec
+python3 scripts/validate_feature_spec.py examples/quickstart/feature-spec
+python3 scripts/explain_feature_spec.py examples/quickstart/feature-spec Leash.Walkers.TimeOff
 ```
 
-- Move rules under one `## Requirements` heading. Change a group such as
-  `## Confirmed walks` to `### Confirmed walks` inside that section.
-  Keep descriptive sections and indexes separate.
-- Use top-level dash bullets with a visible requirement keyword. Indent
-  continuation lines by at least two spaces. Move nested rules to their
-  own top-level bullets and put examples inside code fences.
-- Check each related entry names one local document. Keep existing names
-  in backticks or use a Markdown link with an optional explanation.
-- Give each exception a `###` heading, an ancestor in backticks after
-  `Source:`, and separate nonempty `Exception:` and `Rationale:` fields.
-- Review when the rules take effect with the project owner. Existing
-  filenames still work. Changing the format alone doesn't approve a proposal.
+Expect one active file, two requirements and no proposals, exceptions or
+related entries. The explanation shows each rule once, on lines 5 and 6.
 
-Read the [full specification](SPEC.md), inspect the
-[complete Leash collection](examples/feature-spec), or
-[run the walkthrough locally](examples/DEMO.md#run-the-example-locally).
+To try a failure, change the first `MUST` to `must` in a practice copy.
+Run validation on that folder. The error on line 5 asks for an uppercase
+keyword. Restore `MUST` and check again. For broken links, misplaced rules
+and invalid exceptions, try the [deliberate errors](examples/invalid/README.md).
 
-## Repository map
+## Review a change
 
-- Root Markdown files define Keystone and explain how to adopt it.
-- [Keystone’s own requirements](docs/proposals/0.3.0/feature-spec/) describe
-  the approved 0.3.0 decisions in Keystone format.
-- [`examples/`](examples/) contains a realistic fictional collection and a
-  guided engineering demo.
-- [`scripts/`](scripts/) contains the validator, feature explainer, and website
-  renderer.
-- [`tests/`](tests/) contains validator and version tests.
-- [`site/`](site/) contains the static website and generated specification page.
+- **Find the owner.** A single day off belongs to `Leash.Walkers.TimeOff`.
+  Put rules shared by every walker feature in `Leash.Walkers`. Put rules
+  shared by the entire app in `Leash`. An active child inherits each existing
+  active parent, from broadest to most specific.
+- **Check what applies.** An unprefixed file is active. As soon as the
+  project adopts a rule, a mismatch is a defect, even before the first
+  implementation. A `TODO.` file describes a proposal. You can also keep
+  proposals in your issue tracker.
+- **Look for exceptions and links.** Availability can qualify the general
+  walker rule with a daily capacity limit. Time off links to Walks because
+  a reviewer may need to check bookings. That link adds no inherited rules.
 
-## Validate the examples
+The [full Leash example](examples/DEMO.md#run-the-example-locally) shows
+how to explain a proposal and find the files affected by a shared rule.
 
 ```sh
-python3 scripts/validate_feature_spec.py examples/feature-spec
-python3 -m unittest discover -s tests
+python3 scripts/explain_feature_spec.py examples/feature-spec Leash.Walkers.Scheduling --todo
+python3 scripts/impact_feature_spec.py examples/feature-spec Leash.Walkers
 ```
 
-Explain the active contract for one feature:
+Both commands take a collection directory and a feature name. Add
+`--todo` to select a proposal. All three commands check the collection
+without changing it. Exit status `0` means success, `1` means a structural
+error and `2` means an invalid command, unavailable input or missing target.
+Reviewers decide whether rules agree and tests show what the product does.
+
+## Upgrade from 0.2.0 or 0.3.0
+
+Run the read-only check against your existing files before editing them.
 
 ```sh
-python3 scripts/explain_feature_spec.py \
-  examples/feature-spec \
-  Leash.Walkers.Availability
+python3 scripts/validate_feature_spec.py path/to/feature-spec --migration
 ```
 
-Explain how intended recurring scheduling relates to current behavior:
+1. Review the accepted files and the corrections together. Keep the flat
+   layout and existing feature names where valid. Resolve duplicate names,
+   nested files and heading mismatches.
+2. If you used 0.2.0, check whether any proposals now apply. A project can
+   adopt a rule before implementing it. Merge only the adopted rules into
+   the active file. Keep outstanding proposals separate. The 0.3.0 draft
+   already uses this distinction.
+3. Check for rules that older readers could miss. Use one nonempty
+   `## Requirements` section with top-level dash bullets. Use `###` for
+   groups. Put an uppercase keyword in the visible wording of each rule.
+4. Keep valid descriptive Markdown links. Correct missing targets and remove
+   any closing hashes on section headings. Give each exception its own
+   heading, ancestor source, qualification and rationale.
+5. Rerun the check. Compare the file, rule, exception and link counts with
+   your originals. Explain the affected features before accepting the change.
 
-```sh
-python3 scripts/explain_feature_spec.py \
-  examples/feature-spec \
-  Leash.Walkers.Scheduling \
-  --todo
-```
-
-The tooling uses only the Python standard library. The explainer resolves the
-document structure and groups requirements by source. It does not decide
-whether natural-language requirements conflict or whether code conforms.
-
-## Current status
-
-The `0.3.0` draft includes the approved document states and format.
-It is still under review and has no release tag yet.
+See the [changelog](CHANGELOG.md), [compatibility policy](VERSIONING.md)
+and [contributor checks](CONTRIBUTING.md#check-a-change).
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
-
-[More from Michael W. Danko](https://michaelwdanko.com/)
+[MIT License](LICENSE) · [More from Michael W. Danko](https://michaelwdanko.com/)
