@@ -13,9 +13,6 @@ Start with [Keystone](feature-spec/Keystone.md) and follow the relevant topic.
   [Publication](feature-spec/Keystone.Publication.md) covers version compatibility,
   distribution and reproducible checks.
 
-The 0.3.0 proposal files under `docs/proposals/` record the earlier review.
-Use the root collection for all work on 1.0.
-
 Unprefixed files are active Keystone specifications. They describe behavior the
 project requires now. Implementation and tests MUST follow their applicable
 requirements. A mismatch is a defect to resolve explicitly.
