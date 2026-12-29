@@ -15,8 +15,10 @@ Keystone keeps two kinds of documents together:
 - active specifications define implemented, supported behavior; and
 - `TODO.*.md` documents define intended behavior that is not implemented.
 
-Tests show whether code behaves as expected. Keystone shows whether it matches
-the defined product.
+For example, a dog walker takes Friday off. New requests should stop, but
+what happens to a walk already booked for noon? [Review the change with
+Keystone](examples/DEMO.md) to see how the requirements guide the decision
+and which cases to test.
 
 ## Getting started
 
@@ -113,8 +115,8 @@ Need something more specific? Add another dot-separated segment.
 `Leash.Walkers.md`.
 
 Read the [full specification](SPEC.md), inspect the
-[complete Leash collection](examples/feature-spec), or run the
-[engineering demo](examples/DEMO.md).
+[complete Leash collection](examples/feature-spec), or
+[run the walkthrough locally](examples/DEMO.md#run-the-example-locally).
 
 ## Repository map
 

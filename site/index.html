@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Keystone defines the intended shape of a product in plain Markdown for people and coding agents.">
+    <meta name="description" content="Keep product requirements in Markdown alongside your code. Follow a change to a dog-walking app to see how people and coding agents find the rules that apply.">
     <meta name="theme-color" content="#fffefa">
     <title>Keystone — Define your product beside the code</title>
     <link rel="stylesheet" href="styles.css?rev=20261224-1">
@@ -32,18 +32,20 @@
         </header>
         <div class="hero-detail">
           <div class="hero-copy" id="why">
-            <p class="hero-lede">Keystone puts product intent in structured Markdown that people and coding agents can follow. Define the whole product or only the features that need a durable contract. Separate what exists from what remains to be built, then keep implementation aligned as the product changes.</p>
-            <div class="comparison hero-comparison" aria-label="Comparison of tests and Keystone">
+            <p class="hero-lede">Keystone keeps product requirements in Markdown alongside your code. You and your coding agent can look up the same rules before changing a feature.</p>
+            <p>In Leash, a fictional dog-walking app, a walker marks Friday unavailable. Someone’s already booked a walk for noon.</p>
+            <div class="comparison hero-comparison" aria-label="How a day off affects Friday’s schedule">
               <div>
-                <span class="comparison-label">Tests answer</span>
-                <strong>Does the code behave as expected?</strong>
+                <span class="comparison-label">New requests</span>
+                <strong>Stop offering the walker for Friday.</strong>
               </div>
               <div>
-                <span class="comparison-label">Keystone answers</span>
-                <strong>Is this the product we intended to build?</strong>
+                <span class="comparison-label">Confirmed walk</span>
+                <strong>Keep the noon booking as it is.</strong>
               </div>
             </div>
             <div class="hero-actions">
+              <a class="text-link" href="https://github.com/MichaelWDanko/keystone-feature-spec/blob/main/examples/DEMO.md">Review the change</a>
               <a class="text-link" href="specification.html">Read the full specification</a>
               <a class="text-link" href="https://github.com/MichaelWDanko/keystone-feature-spec">View on GitHub</a>
             </div>
@@ -51,16 +53,20 @@
 
           <figure class="spec-example">
             <figcaption>
-              <span>feature-spec/TODO.Leash.Walkers.Scheduling.md</span>
-              <span>plain Markdown</span>
+              <span>Leash.Walkers.TimeOff.md</span>
+              <span>active specification</span>
             </figcaption>
-            <pre><code><span class="token-heading"># Leash.Walkers.Scheduling</span>
+            <pre><code><span class="token-heading"># Leash.Walkers.TimeOff</span>
 
 <span class="token-heading">## Requirements</span>
-- A walker <strong>MUST</strong> be able to define recurring available hours.
-- An owner <strong>MUST NOT</strong> be offered a walk outside
-  a walker's available hours.
-- Changing availability <strong>MUST NOT</strong> alter a confirmed walk.</code></pre>
+- A walker <strong>MUST</strong> be able to mark an individual
+  future date as unavailable.
+- Marking a date unavailable <strong>MUST</strong> prevent
+  new requests for that date.
+- Marking a date unavailable <strong>MUST NOT</strong> cancel
+  or alter a confirmed walk.
+- A failed time-off change <strong>MUST</strong> leave the
+  previous availability in effect.</code></pre>
           </figure>
         </div>
       </section>
@@ -68,7 +74,7 @@
       <section class="onboarding-section section" id="start">
         <div class="onboarding-intro">
           <h2>Getting started</h2>
-          <p>Give <a href="https://github.com/MichaelWDanko/keystone-feature-spec/blob/main/agent-prompt.md"><strong>agent-prompt.md</strong></a> to a coding agent. It drafts the product context, adds <code>KEYSTONE.md</code>, updates existing agent guidance, and proposes active specifications plus TODO documents for approval.</p>
+          <p>Start with one feature you’ve had to explain more than once. Write down what it does in a Markdown file under <code>feature-spec/</code>, or give <a href="https://github.com/MichaelWDanko/keystone-feature-spec/blob/main/agent-prompt.md"><strong>agent-prompt.md</strong></a> to a coding agent. It will propose the files and requirements for your review before writing them.</p>
         </div>
 
         <div class="onboarding-grid">
@@ -171,31 +177,36 @@ only the active or TODO context relevant to the task.</code></pre>
 
       <section class="guide-section example-section section" id="feature-example">
         <header class="section-heading">
-          <h2>Define what exists and what comes next.</h2>
+          <h2>Taking one Friday off is different from taking every Friday off.</h2>
         </header>
         <div class="section-detail">
           <div class="detail-copy">
-            <p>Keystone can define a whole product or selected features. Use an unprefixed file for implemented behavior and a <code>TODO.</code> prefix for behavior that is not implemented. Describe what each feature must do, not how its code is built.</p>
-            <p><strong>TODO documents are not backlog items.</strong> They define intended product behavior without assigning, prioritizing, scheduling, or authorizing work. After implementation, reconcile the document with any matching active specification and remove the prefix.</p>
-            <p><strong>Put shared requirements at the namespace root.</strong> A single-product project can use a root such as <code>Leash.md</code> for product-wide guarantees inherited by <code>Leash.Owners.md</code> and <code>Leash.Walkers.md</code>. A monorepo can instead use separate roots such as <code>Desktop.md</code>, <code>Server.md</code>, and <code>Shared.md</code>.</p>
-            <p class="namespace-note-inline"><strong>Need to describe something more specific?</strong> Add another part to the filename, separated by a dot. For example, <code>Leash.Walkers.Availability.md</code> includes the requirements from <code>Leash.Walkers.md</code> because its name starts with that name. The new file only needs the added requirements for showing walker availability.</p>
-            <p><a class="text-link" href="https://github.com/MichaelWDanko/keystone-feature-spec/blob/main/examples/DEMO.md">Run the engineering demo</a> to validate the full collection, resolve an active feature, and inspect intended scheduling behavior separately from current time-off controls.</p>
+            <p>Leash lets a walker mark individual dates unavailable. Setting the same hours every week would be a new feature. The <code>TODO.</code> prefix lets you describe how it should work without making it part of today’s requirements.</p>
+            <p>The dots in <code>Leash.Walkers.TimeOff.md</code> tell you which rules it inherits. <code>Leash.md</code> says a failed change must preserve the last confirmed state. <code>Leash.Walkers.md</code> says unavailable walkers can’t be offered new walks. The time-off file adds the rules for a particular date.</p>
+            <p>The project decides when to build recurring hours. Once the feature works and you’ve verified it, reconcile its requirements with any existing active file and remove the <code>TODO.</code> prefix.</p>
+            <p><a class="text-link" href="https://github.com/MichaelWDanko/keystone-feature-spec/blob/main/examples/DEMO.md#run-the-example-locally">Run the example locally</a> to see which rules apply today and which belong to the proposed weekly schedule.</p>
           </div>
           <div class="spec-sample">
-            <div class="sample-toolbar"><span>feature-spec/TODO.Leash.Walkers.Scheduling.md</span><span>unimplemented product definition</span></div>
+            <div class="sample-toolbar"><span>TODO.Leash.Walkers.Scheduling.md</span><span>future feature</span></div>
             <pre><code># Leash.Walkers.Scheduling
-
-Defines intended scheduling behavior that has not been implemented.
 
 ## Requirements
 
-- A walker MUST be able to define recurring available hours.
-- An owner MUST NOT be offered a walk outside available hours.
-- Changing availability MUST NOT alter a confirmed walk.
+- A walker MUST be able to define recurring
+  available hours.
+- An owner MUST NOT be offered a walk outside
+  a walker's available hours.
+- Changing future availability MUST NOT alter
+  a confirmed walk.
+- A recurring schedule change MUST identify
+  the first date it affects before the walker
+  saves it.
 
 ## Related specifications
 
-- `Leash.Walkers`</code></pre>
+- `Leash.Walkers.Availability`
+- `Leash.Walkers.TimeOff`
+- `Leash.Walks`</code></pre>
           </div>
         </div>
       </section>
